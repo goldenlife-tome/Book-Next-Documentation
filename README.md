@@ -1,66 +1,123 @@
-![NextBook Screenshot](https://next-book.vercel.app/screenshot.png)
+# NextBook
 
-[![Build](https://github.com/amiroff/NextBook/actions/workflows/intergrate.yml/badge.svg?branch=master)](https://github.com/amiroff/NextBook/actions/workflows/intergrate.yml)
+**NextBook** is a Next.js based static documentation/book generator featuring markdown/MDX content, customizable table of contents, dark mode, copy-to-clipboard and SEO-ready output. It’s a small, battle-tested project for authors who want to manage docs as code.
 
-**[NextBook](https://next-book.vercel.app)** is quick and easy way to buid technical books or documentation that support modern standards and run blazingly fast. It works by compiling markdown and MDX to static pages. This way, first content render on user's device is near instant.
+## 🚀 Highlights
 
-[NextBook](https://next-book.vercel.app) makes writing technical docs stupid simple while keeping featureset minimal but open for further extension.
+- MDX-powered documentation in `content/`
+- Config-driven navigation from `config/config.json`
+- Built with Next.js, React, Tailwind CSS
+- Auto content mapping for part/page routes (`pages/[part]/[page].jsx`)
+- Reduces boilerplate for docs websites and books
+- Sitemap and robots management via `next-sitemap`
+- Fast client navigation, static exports, and robust SSR support
 
-## Primary Features 🧿
+## 📁 Project Structure
 
-- 💅 Good looking, simple and readable UI based on [tailwindcss](https://tailwindcss.com/) including `dark` mode and `auto-centered` layout,
-- 🌎 Great SEO out of the box,
-- 📱 Mobile & printer friendly,
-- 🚀 Single page application with pre-fetching,
-- 🧾 Easy content creation with [markdown](https://www.markdownguide.org/) and [MDX](https://mdxjs.com/) support,
-- 💻 Something more than what basic fenced code offers. Like line highlighting, linking to source and copying to clipboard,
-- 🤓 Familiar [Git](https://github.com/) workflow and collaboration,
-- ⌨︎ Keyboard shortcuts for frequently used actions (theme change, page navigation),
-- 🔎 In-page optional table of contents with scroolspy,
-- © You own your data, **code is the data**. Committing to repository and seeing results in the simplest form,
-- 🏎 Fast to get started, just one command for up & running locally,
-- 🎊 One click (or push) [deployment](https://vercel.com/new),
-- 🛠 Unlimited dynamic features can be added with [MDX](https://mdxjs.com/),
-- ⚙︎ Customisable, extensible and simple codebase,
-- ❤ Built on open-source,
-- 👍 And many more small details...
+- `content/` - markdown/MDX pages split into sections
+  - `intro`, `nextbook`, `reference`, etc.
+- `components/` - UI building blocks (sidebar, navbar, syntax highlighting, etc.)
+- `config/config.json` - app metadata, navbar items, TOC, i18n text
+- `layouts/` - `global.jsx`, cross-page data and `document.jsx`
+- `pages/` - Next.js routes including dynamic docs route
+- `public/` - static assets and `manifest.json`
+- `styles/` - CSS/Tailwind styles
+- `utils/mdxUtils.js` - content folder mapping + codeblock metadata plugin
 
-With the advantages of [Next.js](https://nextjs.com) and [React](https://reactjs.org) anything fancy (grading, level switching...) can be added along the way.
+## ⚙️ Quick Start
 
-## What's New In NextBook 3.0?
+1. Clone:
 
-This release contains major speed improvements and backwards **incompatible** changes. Most of these come from MDX2 removing some functionality and other old libraries still not supporting ES modules.
+```bash
+git clone https://github.com/amiroff/NextBook.git
+cd NextBook
+```
 
-- Migrated to `next-mdx-remote v.4` which now uses `MDX2`. This has some speed improvements and stricter MDX syntax checking. See [MDX2](https://mdxjs.com/blog/v2/)
-- Replaced some custom incompatible markdown plugins with MDX counterparts. These are:
-    - Subscript: was `~`, became `<sub>` tag.
-    - Superscript: was `^`, became `<sup>` tag.
-    - Mark (higlight): was `==`, became `<mark>` tag.
-    - Changed syntax for `Accordion` and `Tabs` components. See related documentation.
-- Removed functionality
-    - Indented code. This was removed from `MDX2`. Use other ways to define fenced code blocks.
-    - Linking with angle brackets: This was removed from `MDX2`. Use other ways to define links.
+2. Install dependencies:
 
-## What's New In NextBook 2.0?
+```bash
+npm install
+```
 
-- Support for multiple books in one project.
-- Design based on [tailwindcss](https://tailwindcss.com/).
-- Markdown content is now being loaded with [next-mdx-remote](https://github.com/hashicorp/next-mdx-remote). This means content is now separated from routed pages.
-- Auto-centered layout on big resolutions leading to one less configuration option.
-- 40% smaller bundle size.
-- Navigation bar.
-- Refined mobile UI.
-- Less code (−4,000 LOC).
+3. Run development server:
 
-## Getting Started
+```bash
+npm run dev
+```
 
-1. Having Node installed beforehand, bootstrap a new project with `npx create-next-app my-awesome-book -e https://github.com/amiroff/NextBook`
-2. Run `npm run dev:watch` and open [http://localhost:3000/](http://localhost:3000/)
-3. Check documentation to see what's possible with NextBook.
-4. Create your [markdown](/reference/markdown) or [MDX](/reference/using-mdx) content in `content` folder. Pages should auto-refresh as you modify markdown content.
-5. Update `config/config.json` with your table of contents and other information.
-6. Update `pages/index.jsx` to suit your needs as a standalone landing page or as a redirect to content.
-7. [Deploy](https://vercel.com/new) your respository or export (`npm run export`) and copy your content to any static hosting provider like Vercel, Netlify, Github Pages or Google Cloud.
-8. Have fun! 🎉
+4. Open in browser:
 
-This should be enough to have a statically generated documentation page/book.
+- `http://localhost:3000`
+
+## 🧩 Scripts
+
+- `npm run dev` - Next.js Dev Server
+- `npm run dev:debug` - Dev with Node inspector
+- `npm run dev:watch` - Hot reload on `content/` changes
+- `npm run lint` - ESLint
+- `npm run build` - Next production build
+- `npm run postbuild` - `next-sitemap` generation (built automatically after `build`)
+- `npm run start` - Start built Next app
+- `npm run export` - Static export using `next export`
+
+## 🛠️ Content Authoring
+
+- Create new page files under `content/{section}/{page}.md` or `.mdx`
+- Front-matter fields supported:
+  - `part`, `title`, `description`, `tags`, `updated`, etc.
+- NextBook features:
+  - in-page dynamic ToC + scrollspy
+  - theme toggle (dark/light with keyboard shortcut `T`)
+  - previous/next page navigation
+  - copy link per heading + copy code to clipboard
+  - fenced code block metadata for title, line highlight, etc.
+
+## 🌐 Routing & TOC
+
+- Static routing via `pages/[part]/[page].jsx`
+- `config/config.json.toc` declares navigation structure
+- `utils/mdxUtils.contentFolders` and `contentMapping` auto-build doc tree
+
+## 🧪 Remark/(Rehype) plugins
+
+- `remark-gfm`, `remark-slug`, `remark-external-links`, `remark-emoji`, `remark-containers`, etc.
+- `rehypeMetaAsProps` plugin in `utils/mdxUtils.js` sets code block properties from metadata
+
+## 📦 Deployment
+
+- Deploy as a static site with `npm run build && npm run export`
+- Or deploy as Next.js app with `npm run build && npm run start`
+- `next-sitemap` used to generate `sitemap.xml` and `{site}/robots.txt` in `public/`
+- Recommended: Vercel + Git-based workflow
+
+## 🛡️ Quality
+
+- Linted with `eslint` and `eslint-config-next`
+- Uses `prettier` a dependency for consistent formatting
+
+## ♻️ Customization
+
+- Change theme defaults, text, and menu in `config/config.json`
+- Add new modules in `components/` and hook into `layouts/global.jsx`
+- Use any MDX component style in `components/mdx-components.jsx`
+
+## 📘 Existing docs in `content/`
+
+- `intro/index.md`
+- `nextbook/getting-started.md`
+- `nextbook/settings.md`
+- `nextbook/page-metadata.md`
+- `nextbook/in-progress-features.md`
+- `reference/markdown.mdx`
+- `reference/fencedcode.md`
+- `reference/using-mdx.mdx`
+
+## 🧑‍💻 Contributing
+
+- Fork → branch → PR
+- Update docs in `content/` and/or this `README.md`
+- Run `npm run lint` before commit
+
+## 📝 License
+
+- MIT (see `LICENSE`)
